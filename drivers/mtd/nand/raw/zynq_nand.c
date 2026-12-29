@@ -518,9 +518,12 @@ static int zynq_nand_read_page_raw(struct mtd_info *mtd, struct nand_chip *chip,
 	return 0;
 }
 
-static int zynq_nand_read_page_raw_nooob(struct mtd_info *mtd,
+static int zynq_nand_read_page_ondie(struct mtd_info *mtd,
 		struct nand_chip *chip, u8 *buf, int oob_required, int page)
 {
+	if (oob_required)
+		return zynq_nand_read_page_raw(mtd, chip, buf, 1, page);
+
 	chip->read_buf(mtd, buf, mtd->writesize);
 	return 0;
 }
@@ -1194,7 +1197,7 @@ static int zynq_nand_probe(struct udevice *dev)
 		 */
 		nand_chip->ecc.mode = NAND_ECC_HW;
 		nand_chip->ecc.strength = 1;
-		nand_chip->ecc.read_page = zynq_nand_read_page_raw_nooob;
+		nand_chip->ecc.read_page = zynq_nand_read_page_ondie;
 		nand_chip->ecc.read_subpage = zynq_nand_read_subpage_raw;
 		nand_chip->ecc.write_page = zynq_nand_write_page_raw;
 		nand_chip->ecc.read_page_raw = zynq_nand_read_page_raw;
