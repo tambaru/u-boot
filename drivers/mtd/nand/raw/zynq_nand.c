@@ -1297,5 +1297,5 @@ void board_nand_init(void)
 	ret = uclass_get_device_by_driver(UCLASS_MTD,
 					  DM_DRIVER_GET(zynq_nand), &dev);
 	if (ret && ret != -ENODEV)
-		pr_err("Failed to initialize %s. (error %d)\n", dev->name, ret);
+		pr_err("Failed to initialize zynq_nand. (error %d)\n", ret);
 }
